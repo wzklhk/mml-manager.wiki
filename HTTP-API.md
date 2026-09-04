@@ -8,6 +8,8 @@
 | --- | --- | --- |
 | GET | `/api/health` | 健康检查 |
 | GET | `/api/tables` | 获取配置表概览 |
+| GET | `/api/snapshots` | 获取已导入配置及当前配置 |
+| POST | `/api/snapshots/{id}/activate` | 切换当前配置 |
 | GET | `/api/configs` | 分页查询配置 |
 | GET | `/api/configs/{id}` | 查询单条配置 |
 | POST | `/api/configs` | 新增配置 |
@@ -18,7 +20,7 @@
 | POST | `/api/export-mml` | 导出 MML |
 | POST | `/api/compare-mml` | 对比两份 MML 文件 |
 
-`POST /api/import-mml` 使用 `multipart/form-data` 的 `file` 字段上传文本配置，接受 `.mml` 和 `.txt` 扩展名（扩展名不区分大小写）。文件内容均按 MML 文本解析，成功后替换当前进程的内存配置快照，不写入 SQLite。
+`POST /api/import-mml` 使用 `multipart/form-data` 的 `file` 字段上传文本配置，接受 `.mml` 和 `.txt` 扩展名（扩展名不区分大小写）。文件内容均按 MML 文本解析，成功后以文件名新增内存配置并自动切换到该配置，不写入 SQLite。`GET /api/snapshots` 返回配置的 ID、文件名、导入时间、命令表数和命令数。
 
 ## 分页查询
 
