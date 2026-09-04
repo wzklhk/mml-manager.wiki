@@ -28,7 +28,7 @@ logging:
 
 ## 本地生产运行
 
-先在 `frontend` 中执行 `npm install` 和 `npm run build`，再进入 `converter` 安装 Python 依赖并运行 `python app.py`。该入口按配置启动 Uvicorn。前端产物生成到 `converter/static`，由同一个 FastAPI 进程提供，因此不需要单独部署 Web 服务器。
+推荐从仓库根目录执行 `./run.sh`，Windows PowerShell 执行 `.\run.ps1`。脚本会完成前端构建和后端依赖准备。手动部署时，先在 `frontend` 中执行 `npm install` 和 `npm run build`，再进入 `converter` 安装 Python 依赖并运行 `python app.py`。该入口按配置启动 Uvicorn。前端产物生成到 `converter/static`，由同一个 FastAPI 进程提供，因此不需要单独部署 Web 服务器。
 
 FastAPI 自动提供 `/docs`（Swagger UI）和 `/openapi.json`，便于开发环境调试接口。生产环境需要多进程部署时，可直接使用 `uvicorn app:app --host 0.0.0.0 --port 5000 --workers 2`；此时应关闭 `server.debug`。
 
