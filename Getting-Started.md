@@ -53,6 +53,8 @@ npm run dev
 
 前端使用 Vite，后端使用 FastAPI + Uvicorn，生产构建由 FastAPI 从 `converter/static` 提供。
 
+界面右上角可切换亮色与暗色主题。未手动选择时首次访问跟随系统配色，手动选择后会保存在浏览器中并在后续访问时恢复。
+
 ## 运行测试
 
 ```powershell
