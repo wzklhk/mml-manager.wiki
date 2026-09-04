@@ -1,6 +1,6 @@
 # HTTP API
 
-所有接口使用 `/api` 前缀。
+所有业务接口使用 `/api` 前缀。FastAPI 还提供 `/docs` 交互式接口文档和 `/openapi.json` 规范文件。
 
 ## 基础接口
 

@@ -51,7 +51,7 @@ python app.py
 npm run dev
 ```
 
-前端使用 Vite，后端使用 Flask，生产构建由 Flask 从 `converter/static` 提供。
+前端使用 Vite，后端使用 FastAPI + Uvicorn，生产构建由 FastAPI 从 `converter/static` 提供。
 
 ## 运行测试
 

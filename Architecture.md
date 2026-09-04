@@ -7,7 +7,7 @@ MML Manager 采用本地 B/S 架构：
 ```text
 Vue 3 + Element Plus
         │ HTTP / JSON
-Flask Controller
+FastAPI Router
         │
 Service 业务层
         │
@@ -16,12 +16,12 @@ DAO 数据访问层
 SQLite + 动态配置表
 ```
 
-前端负责配置概览、明细操作、文件上传和差异呈现。Flask 提供 REST API 和生产环境静态资源。Service 层负责 MML 解析、转换、排序与对比，DAO 层集中处理 SQLite。
+前端负责配置概览、明细操作、文件上传和差异呈现。FastAPI 提供 REST API、OpenAPI 文档和生产环境静态资源，Uvicorn 作为 ASGI 服务器。Service 层负责 MML 解析、转换、排序与对比，DAO 层集中处理 SQLite。
 
 ## 目录职责
 
 - `frontend/src/components`：Web 界面组件。
-- `converter/controller`：Flask 路由和请求校验。
+- `converter/controller`：FastAPI 路由和请求校验。
 - `converter/service`：业务规则。
 - `converter/dao`：数据库操作。
 - `converter/converters`：MML、表格、SQL、JSON 转换器。
