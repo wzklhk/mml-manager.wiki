@@ -21,7 +21,7 @@ Windows PowerShell：
 
 启动完成后访问 `http://localhost:5000`。
 
-脚本无参数时会依次创建 Python 虚拟环境、安装后端依赖、安装前端依赖、构建前端并启动 FastAPI。后续可使用以下子命令：
+脚本无参数时会依次创建 Python 虚拟环境、安装后端依赖、安装前端依赖、执行 `npm run build` 重新打包前端，然后启动 FastAPI。即使已有构建产物，每次无参数启动仍会重新构建。后续可使用以下子命令：
 
 | 命令 | Windows PowerShell | Linux/macOS | 说明 |
 | --- | --- | --- | --- |
@@ -31,6 +31,10 @@ Windows PowerShell：
 | 开发模式 | `.\run.ps1 dev` | `./run.sh dev` | 同时启动 Vite 与 FastAPI |
 
 开发模式访问 `http://localhost:8080`，Vite 会把 `/api` 转发到 `http://localhost:5000`。
+
+- 前端没有变化时，使用 `start` 复用已有的 `converter/static`，跳过打包。
+- 日常前端开发使用 `dev`，Vite 会按源码变化热更新，不执行生产构建。
+- 准备部署最新前端时，使用无参数完整启动或先执行 `build`。
 
 ## 手动启动
 
