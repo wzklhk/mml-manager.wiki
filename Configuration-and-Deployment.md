@@ -1,0 +1,39 @@
+# 配置与部署
+
+## 配置文件
+
+默认配置位于 `converter/config.yaml`：
+
+```yaml
+server:
+  host: 0.0.0.0
+  port: 5000
+  debug: true
+
+database:
+  path: mml_config.db
+
+logging:
+  level: INFO
+```
+
+相对数据库路径以配置文件所在目录为基准。程序会自动创建数据库目录。
+
+## 配置查找顺序
+
+1. 环境变量 `MML_CONFIG_PATH` 指定的文件。
+2. `converter/config.yaml`。
+3. 用户目录下的 `.mml-manager/config.yaml`。
+4. 内置默认值。
+
+## 本地生产运行
+
+先在 `frontend` 中执行 `npm install` 和 `npm run build`，再进入 `converter` 安装 Python 依赖并运行 `python app.py`。前端产物生成到 `converter/static`，由同一个 Flask 进程提供，因此不需要单独部署 Web 服务器。
+
+生产使用时建议：
+
+- 将 `server.debug` 设为 `false`。
+- 将监听地址限制在运维终端或受控管理网。
+- 定期备份 SQLite 数据库。
+- 不要把包含敏感配置的数据库和原始网元文件提交到 Git。
+- 对外提供服务前增加身份认证、访问审计和 HTTPS。

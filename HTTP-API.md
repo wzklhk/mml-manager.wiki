@@ -1,0 +1,40 @@
+# HTTP API
+
+所有接口使用 `/api` 前缀。
+
+## 基础接口
+
+| 方法 | 路径 | 用途 |
+| --- | --- | --- |
+| GET | `/api/health` | 健康检查 |
+| GET | `/api/tables` | 获取配置表概览 |
+| GET | `/api/configs` | 分页查询配置 |
+| GET | `/api/configs/{id}` | 查询单条配置 |
+| POST | `/api/configs` | 新增配置 |
+| PUT | `/api/configs/{id}` | 更新配置 |
+| DELETE | `/api/configs/{id}` | 删除配置 |
+| POST | `/api/configs/batch-delete` | 批量删除配置 |
+| POST | `/api/import-mml` | 导入 MML 到数据库 |
+| POST | `/api/export-mml` | 导出 MML |
+| POST | `/api/compare-mml` | 对比两份 MML 文件 |
+
+## 分页查询
+
+`GET /api/configs` 支持以下查询参数：
+
+- `table_name`：命令表名称。
+- `page`：页码，默认 1。
+- `page_size`：每页记录数，默认 20。
+- `sort_by`：排序字段。
+- `sort_order`：`asc` 或 `desc`。
+
+未显式指定排序字段时，系统优先使用 `ID`、`INDEX`、`SEQ`、`SEQUENCE`、`NAME`、`MOID`、`DN` 或 `OBJECTID`。
+
+## 对比接口
+
+`POST /api/compare-mml` 使用 `multipart/form-data`：
+
+- `baseline`：基线 `.mml` 文件。
+- `target`：目标 `.mml` 文件。
+
+单个文件最大 20 MB。返回值包含全局汇总、各命令表使用的匹配字段、表级汇总及字段级差异。上传文件只用于本次计算，完成后删除，不会导入数据库。
