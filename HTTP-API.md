@@ -18,6 +18,8 @@
 | POST | `/api/export-mml` | 导出 MML |
 | POST | `/api/compare-mml` | 对比两份 MML 文件 |
 
+`POST /api/import-mml` 使用 `multipart/form-data` 的 `file` 字段上传文本配置，接受 `.mml` 和 `.txt` 扩展名（扩展名不区分大小写）。文件内容均按 MML 文本解析。
+
 ## 分页查询
 
 `GET /api/configs` 支持以下查询参数：
