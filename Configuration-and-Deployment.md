@@ -36,6 +36,6 @@ FastAPI 自动提供 `/docs`（Swagger UI）和 `/openapi.json`，便于开发�
 
 - 将 `server.debug` 设为 `false`。
 - 将监听地址限制在运维终端或受控管理网。
-- 定期备份 SQLite 数据库。
+- 启用 SQLite 持久化时定期备份数据库；默认内存快照会在进程重启后清空。
 - 不要把包含敏感配置的数据库和原始网元文件提交到 Git。
 - 对外提供服务前增加身份认证、访问审计和 HTTPS。

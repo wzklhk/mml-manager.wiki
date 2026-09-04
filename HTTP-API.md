@@ -14,11 +14,11 @@
 | PUT | `/api/configs/{id}` | 更新配置 |
 | DELETE | `/api/configs/{id}` | 删除配置 |
 | POST | `/api/configs/batch-delete` | 批量删除配置 |
-| POST | `/api/import-mml` | 导入 MML 到数据库 |
+| POST | `/api/import-mml` | 解析 MML 到进程内存 |
 | POST | `/api/export-mml` | 导出 MML |
 | POST | `/api/compare-mml` | 对比两份 MML 文件 |
 
-`POST /api/import-mml` 使用 `multipart/form-data` 的 `file` 字段上传文本配置，接受 `.mml` 和 `.txt` 扩展名（扩展名不区分大小写）。文件内容均按 MML 文本解析。
+`POST /api/import-mml` 使用 `multipart/form-data` 的 `file` 字段上传文本配置，接受 `.mml` 和 `.txt` 扩展名（扩展名不区分大小写）。文件内容均按 MML 文本解析，成功后替换当前进程的内存配置快照，不写入 SQLite。
 
 ## 分页查询
 
@@ -36,7 +36,7 @@
 
 `POST /api/compare-mml` 使用 `multipart/form-data`：
 
-- `baseline`：基线 `.mml` 文件。
-- `target`：目标 `.mml` 文件。
+- `baseline`：基线 `.mml` 或 `.txt` 文件。
+- `target`：目标 `.mml` 或 `.txt` 文件。
 
 单个文件最大 20 MB。返回值包含全局汇总、各命令表使用的匹配字段、表级汇总及字段级差异。上传文件只用于本次计算，完成后删除，不会导入数据库。
