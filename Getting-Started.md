@@ -1,21 +1,14 @@
 # 快速开始
 
-本文默认对应 main（2026-09-09 核查），后端为 Flask；迁移分支说明见[项目进展](Project-Status)。
+当前主仓库为 Flask + SQLite，采用 `backend/src/app` 可安装包与独立 Vue/Vite 前端。FastAPI 分支未在本次目录重构中合并。
 
-## 环境要求
+## 环境
 
-- Python 3.10 或更高版本
-- Node.js 和 npm
-
-## 启动限制与临时处理
-
-当前 `converter/requirements.txt` 的 `pandas>=` 是无效依赖声明，首次安装会失败。修复前如需本地试用，可先在自己的工作副本将该行临时改为 `pandas`，再安装依赖；这只是取消无效版本限定，尚无经过完整兼容性验证的版本组合。本次文档更新没有修改依赖文件。
-
-`run.sh dev` 与 `run.ps1 dev` 仍调用已不存在的 `npm run serve`。开发时使用下文两个终端的手动启动步骤。已有环境不会自动刷新依赖：脚本仅在缺少 node_modules 或 `.deps_installed` 标记时安装相应依赖，依赖变更后需手动重新安装。
+Python 3.10+、Node.js 和 npm。Python 依赖声明在 `backend/pyproject.toml`，测试依赖为 `test` extra；前端依赖及锁文件在 `frontend/`。
 
 ## 一键启动
 
-Linux/macOS：
+仓库根目录：
 
 ```bash
 ./run.sh
@@ -27,82 +20,82 @@ Windows PowerShell：
 .\run.ps1
 ```
 
-启动完成后访问 `http://localhost:5000`。
+根目录入口转发到 `scripts/run.sh` / `scripts/run.ps1`。无参数时安装缺失的前端依赖、构建 `frontend/dist`、创建 `backend/.venv`、安装后端可编辑包并启动。访问 `http://localhost:5000`。
 
-脚本无参数时先构建前端（无 node_modules 时安装前端依赖），随后按需创建 Python 虚拟环境、安装后端依赖并启动 Flask。即使已有构建产物，每次无参数启动仍会重新构建。后续可使用以下子命令：
+| 参数 | 行为 |
+| --- | --- |
+| `build` | 仅构建前端 |
+| `start` | 安装后端包并启动，要求已有 `frontend/dist/index.html` |
+| `dev` | 启动后端与 Vite，前端访问 `http://localhost:8080/static/` |
+| `help` | 查看帮助 |
 
-| 命令 | Windows PowerShell | Linux/macOS | 说明 |
-| --- | --- | --- | --- |
-| 完整启动 | `.\run.ps1` | `./run.sh` | 构建前端并启动后端 |
-| 仅构建 | `.\run.ps1 build` | `./run.sh build` | 生成 `converter/static` |
-| 仅启动 | `.\run.ps1 start` | `./run.sh start` | 使用已有前端构建启动后端 |
-| 开发模式 | `.\run.ps1 dev` | `./run.sh dev` | 当前命令失配，请使用下方手动开发步骤 |
+后端包每次启动时执行安装检查，不再使用 `.deps_installed` 标记。前端仍仅在缺少 node_modules 时安装；依赖声明或锁文件变化后执行 `npm ci`。前端未改动可使用 `start` 跳过打包。
 
-开发模式访问 `http://localhost:8080`，Vite 会把 `/api` 转发到 `http://localhost:5000`。
-
-- 前端没有变化时，使用 `start` 复用已有的 `converter/static`，跳过打包。
-- 日常前端开发手动执行 `npm run dev`，Vite 会按源码变化热更新，不执行生产构建。
-- 准备部署最新前端时，使用无参数完整启动或先执行 `build`。
-
-## 手动启动
+## 后端独立启动
 
 ```bash
-cd frontend
-npm install
-npm run build
-
-cd ../converter
+cd backend
 python -m venv .venv
 ```
 
-Linux/macOS 激活环境：
+Linux/macOS：
 
 ```bash
 source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
 ```
 
-Windows PowerShell 激活环境：
+Windows PowerShell：
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
 ```
 
-## 开发模式
-
-也可以分别启动后端和前端。后端在 `converter` 目录运行：
+安装并启动：
 
 ```bash
-python app.py
+python -m pip install -e ".[test]"
+python -m app.main
 ```
 
-前端在 `frontend` 目录运行：
+也可运行安装后提供的 `mml-manager` 命令。安装完成后不依赖当前目录查找 Python 包。默认数据库为仓库 `data/mml_config.db`，源码资源中不保存数据库。
 
-```bash
-npm run dev
-```
+## 前端独立开发与构建
 
-前端使用 Vite，后端使用 Flask，生产构建由 Flask 从 `converter/static` 提供。
-
-API 健康检查位于 `http://localhost:5000/api/health`。main 没有自动生成的 `/docs` 或 `/openapi.json`；接口见 [HTTP API](HTTP-API)。
-
-Web 导入仅接受 `.mml`，当前导入界面要求小写扩展名。文件按 UTF-8 逐行解析后追加至 SQLite，重复导入可能累积重复记录；没有多份配置切换。双文件对比的编码和跨行兼容性不等同于导入兼容性。
-
-界面右上角可切换中英文和明暗主题，并保存到浏览器 localStorage。跟随系统主题及统一动画的改进属于迁移分支。
-
-## 运行测试
-
-```bash
-cd converter
-python -m pytest tests -q
-```
-
-前端构建验证：
+在另一个终端：
 
 ```bash
 cd frontend
+npm ci
+npm run dev
+```
+
+Vite 默认端口 8080，保留 `/static/` 基址，`/api` 代理到后端 5000 端口。生产构建：
+
+```bash
 npm run build
 ```
+
+产物写入 `frontend/dist`，后端同时提供首页、静态文件及 API；健康检查为 `http://localhost:5000/api/health`。
+
+## CLI 与测试
+
+后端安装到当前 Python 环境后，可从任意目录执行：
+
+```bash
+python -m app.cli.to_json input.mml -o output.json
+python -m app.cli.to_sql input.mml -o output.sql
+python -m app.cli.to_xls input.mml --both
+python -m app.cli.to_mml input.json -o output.mml
+```
+
+对应命令为 `mml-to-json`、`mml-to-sql`、`mml-to-xls`、`mml-to-mml`。CLI 用户指定输入输出路径仍按 shell 当前目录解释，这是命令行文件参数的原有行为。
+
+在 backend 运行：
+
+```bash
+python -m pytest tests -q
+```
+
+Windows 若共享临时目录有权限冲突，可用 `--basetemp=../data/pytest-local` 指定专用测试目录（pytest 会清空该目录，勿指定业务数据目录）。
+
+Web 导入仍仅接受 `.mml`、按 UTF-8 逐行读取并追加至 SQLite；对比支持的编码/跨行能力与导入不同。详见 [HTTP API](HTTP-API) 和 [MML 配置对比](MML-Comparison)。

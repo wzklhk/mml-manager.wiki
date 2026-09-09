@@ -1,6 +1,6 @@
 # 系统架构
 
-默认对应 2026-09-09 核查的 main（`33159e4`），分支进度见[项目进展](Project-Status)。
+默认对应 2026-09-09 目录重构后的主仓库，分支进度见[项目进展](Project-Status)。
 
 ## 总体结构
 
@@ -19,11 +19,13 @@ Flask 提供 API 与生产前端静态资源。Web 导入先将上传文件写�
 ## 目录职责
 
 - `frontend/src/components`：概览、明细、编辑、上传及对比界面。
-- `converter/controller`：Flask 路由、输入检查及请求响应。
-- `converter/service`：导入导出、排序、CRUD 与对比。
-- `converter/dao`：SQLite 数据访问。
-- `converter/converters`、`converter/utils`、`converter/cli`：格式转换、解析辅助与命令行入口。
-- `converter/tests`：目前为 2 项对比测试。
+- `backend/src/app/api`：Flask 路由、输入检查及请求响应。
+- `backend/src/app/service`：导入导出、排序、CRUD 与对比。
+- `backend/src/app/repository`：SQLite 数据访问。
+- `backend/src/app/converters`、`backend/src/app/utils`、`backend/src/app/cli`：格式转换、解析辅助与命令行入口。
+- `backend/tests`：对比、接口契约、包导入、配置路径及 CLI/表格读写测试。
+
+`backend/src/app/core` 集中配置；`resources` 包含默认 YAML；`data` 存放运行时数据库；`scripts` 包含启动、初始化和旧库复制工具。前端生产输出到 `frontend/dist`，包内不保存构建产物。没有 ORM/Pydantic/Vue Router/Pinia 实现，因此未创建相应空目录。完整迁移表见[目录迁移与验证](Directory-Refactoring)。
 
 ## 当前数据模型与限制
 

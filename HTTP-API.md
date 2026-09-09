@@ -2,6 +2,8 @@
 
 本文对应 main（2026-09-09 核查）的 Flask API。所有业务接口使用 `/api` 前缀；main 没有自动 OpenAPI 文档。
 
+目录重构后路由定义位于 `backend/src/app/api/mml_controller.py`。接口 URL、方法、参数和响应保持不变，回归基线覆盖全部 11 个业务接口及 SQLite schema；详见[目录迁移与验证](Directory-Refactoring)。
+
 ## 基础接口
 
 | 方法 | 路径 | 用途 |

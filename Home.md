@@ -2,13 +2,14 @@
 
 MML Manager 是一个面向核心网网元配置运维的本地 B/S 工具，用于整理、检索、转换和对比数量多、结构不统一的 MML 配置。
 
-核查日期：2026-09-09。默认文档对应 `main`（核查基线 `33159e4`），当前后端为 Flask + SQLite。FastAPI 与内存多配置属于尚未合入 main 的开发分支。完整证据、风险和验证结果见[项目进展](Project-Status)。
+核查日期：2026-09-09。默认文档对应 `main`（已完成目录工程化重构），当前后端为 Flask + SQLite。FastAPI 与内存多配置属于尚未合入 main 的开发分支。完整证据、风险和验证结果见[项目进展](Project-Status)。
 
 ## 文档导航
 
 - [项目进展](Project-Status)
 - [快速开始](Getting-Started)
 - [系统架构](Architecture)
+- [目录迁移与验证](Directory-Refactoring)
 - [配置与部署](Configuration-and-Deployment)
 - [HTTP API](HTTP-API)
 - [MML 配置对比](MML-Comparison)
