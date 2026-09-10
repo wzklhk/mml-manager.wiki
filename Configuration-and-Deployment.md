@@ -65,3 +65,7 @@ systemd/supervisor 的工作目录应改为 `backend`，解释器改为 `backend
 旧部署首次升级时，如果仅旧默认数据库存在，工作流停止识别到的服务管理器进程后复制到 data，保留旧文件；已有目标库时不覆盖。随后 migrate_legacy_config.py 在 backend/config.yaml 不存在时保留旧 YAML，默认已迁移数据库指向 data，自定义相对数据库路径改为指向原文件的绝对路径，保留服务器设置。自定义数据库、环境变量和手动启动进程必须按前述升级步骤处理。首次目录切换需要同步修改服务器上的服务定义；本次没有访问远端服务器执行升级。
 
 保留原有 `DEPLOY_HOST`、`DEPLOY_USER`、`DEPLOY_SSH_KEY` 和可选的 `DEPLOY_PORT`、`DEPLOY_PATH`。未配置主机时跳过部署。实际线上 CI/部署未在本地验证。
+
+## FastAPI 分支工作台（2026-09-11）
+
+FastAPI 分支已接入模块化工作台及 /mml/query 路由；范围、模块接入方式和部署说明见[前端工作台](Frontend-Workbench)。main 的默认行为不受影响。

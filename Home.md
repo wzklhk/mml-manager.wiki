@@ -25,3 +25,5 @@ MML Manager 是一个面向核心网网元配置运维的本地 B/S 工具，用
 - 一键启动、开发模式及手动部署说明见[快速开始](Getting-Started)
 
 > 文档约定：主仓库 `README.md` 只提供项目摘要和入口；架构、接口、部署及实现细节统一维护在本 Wiki。
+
+- [前端工作台（FastAPI 分支）](Frontend-Workbench)
