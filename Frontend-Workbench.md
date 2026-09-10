@@ -15,7 +15,7 @@
 
 ## 前端组织
 
-App.vue 仅承载路由与缓存。layouts/HomeLayout.vue 与 ModuleLayout.vue 共用 GlobalHeader。
+App.vue 承载路由缓存及全局主题、语言偏好，并通过 Element Plus ConfigProvider 同步内置组件语言。layouts/HomeLayout.vue 与 ModuleLayout.vue 共用 GlobalHeader。
 components/layout 包含 ModuleSwitcher、ModuleSidebar、Breadcrumb。
 views/Home/HomeView.vue 读取注册表展示卡片；views/Mml/MmlQueryView.vue 从原 App.vue 搬迁，保留 Options API 业务。
 新增导航组件采用 Vue 3 Composition API，项目继续使用 JavaScript、Element Plus、vue-i18n，无 Pinia 或第二套 UI 库。
@@ -51,3 +51,12 @@ Vite 开发模式用根路径 / 提供页面，生产资源基址保留 /static/
 - 1920×1080、1600×900、1366×768 下 MML 与工作台页面整体无水平溢出；700px 宽度首页卡片正常换行。最终浏览器 error 日志为空。
 - FastAPI TestClient 验证 /、/mml、/mml/query 均返回 HTML，引用的 /static/ 资源均返回 200。
 - 后端源码与 API 协议无改动；未执行远端部署。本次浏览器使用临时测试配置，未改动用户已有服务数据。
+
+
+## 全局偏好入口（2026-09-11）
+
+中英文切换、Light/Dark 切换及 GitHub 项目链接统一位于 GlobalHeader，工作台和模块页面均可使用，窄窗口也保留这些入口。MML 工具栏仅保留表概览、快照切换、对比及导入等业务操作。
+
+主题状态由应用层提供，避免缓存的模块页面覆盖全局设置；保留主题动画和 localStorage 偏好保存。语言切换复用现有 vue-i18n，Element Plus 内置组件文案同步更新。此次仅调整现有切换入口与状态归属，工作台原有中文模块文案尚未新增英文翻译。
+
+验证：npm run build 成功（仍有原有大包提示）；浏览器验证首页操作、进入 MML 后的主题与语言、刷新后偏好保持、MML 无重复入口，error 日志为空。
