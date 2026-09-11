@@ -2,7 +2,7 @@
 
 MML Manager 是一个面向核心网网元配置运维的本地 B/S 工具，用于整理、检索、转换和对比数量多、结构不统一的 MML 配置。
 
-核查日期：2026-09-11。当前文档以正在开发的 `codex/fastapi-backend` 分支为准：后端为 FastAPI，导入配置以多快照形式保存在进程内存中，Web 导入和 CRUD 暂未接入 SQLite。服务重启会清空全部快照，多 worker 之间也不共享数据。历史 Flask/SQLite 主线状态见[项目进展](Project-Status)。
+更新日期：2026-09-11。`codex/fastapi-backend` 已合入 `main`：后端为 FastAPI，导入配置以多快照形式保存在进程内存中，Web 导入和 CRUD 暂未接入 SQLite。服务重启会清空全部快照，多 worker 之间也不共享数据。历史 Flask/SQLite 状态见[项目进展](Project-Status)。
 
 ## 文档导航
 
@@ -27,4 +27,4 @@ MML Manager 是一个面向核心网网元配置运维的本地 B/S 工具，用
 
 > 文档约定：主仓库 `README.md` 只提供项目摘要和入口；架构、接口、部署及实现细节统一维护在本 Wiki。
 
-- [前端工作台（FastAPI 分支）](Frontend-Workbench)
+- [前端工作台](Frontend-Workbench)

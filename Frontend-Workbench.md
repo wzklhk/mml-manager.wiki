@@ -1,6 +1,6 @@
-# 模块化工作台（FastAPI 分支）
+# 模块化工作台
 
-适用于 D:/workspace/mml-manager-fastapi 的 codex/fastapi-backend 分支，未合入 main。后端及 API 协议保持不变。
+模块化工作台已于 2026-09-11 随 FastAPI 后端合入 `main`。后端及 API 协议保持不变。
 
 ## 页面与路由
 

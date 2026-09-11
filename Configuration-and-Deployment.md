@@ -1,6 +1,6 @@
 # 配置与部署
 
-本文对应 2026-09-11 的 `codex/fastapi-backend` 分支。后端为 FastAPI + Uvicorn，生产前端由 FastAPI 提供；根目录没有 Docker 配置。
+本文对应 2026-09-11 合并 FastAPI 后的 `main`。后端为 FastAPI + Uvicorn，生产前端由 FastAPI 提供；根目录没有 Docker 配置。
 
 ## 配置
 

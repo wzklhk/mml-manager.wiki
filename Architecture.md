@@ -1,6 +1,6 @@
 # 系统架构
 
-本页对应 2026-09-11 的 `codex/fastapi-backend` 分支。历史 Flask/SQLite 主线状态见[项目进展](Project-Status)。
+本页对应 2026-09-11 合并 FastAPI 后的 `main`。历史 Flask/SQLite 状态见[项目进展](Project-Status)。
 
 ## 总体结构
 
@@ -50,6 +50,6 @@ FastAPI 提供 API 与生产前端静态资源。Web 上传内容直接读入内
 
 通过快照模型，可以实现历史趋势、版本回退、基线审计和多个网元之间的横向对比。
 
-## FastAPI 分支工作台（2026-09-11）
+## 模块化工作台（2026-09-11）
 
-FastAPI 分支已接入模块化工作台及 /mml/query 路由；范围、模块接入方式和部署说明见[前端工作台](Frontend-Workbench)。main 的默认行为不受影响。
+主分支已接入模块化工作台及 `/mml/query` 路由；范围、模块接入方式和部署说明见[前端工作台](Frontend-Workbench)。

@@ -1,6 +1,6 @@
 # HTTP API
 
-本文对应 `codex/fastapi-backend`（2026-09-11）的 FastAPI API。所有业务接口使用 `/api` 前缀，并提供 `/docs` 和 `/openapi.json`。
+本文对应 `main`（2026-09-11）的 FastAPI API。所有业务接口使用 `/api` 前缀，并提供 `/docs` 和 `/openapi.json`。
 
 ## 基础接口
 

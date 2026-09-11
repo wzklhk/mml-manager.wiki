@@ -1,14 +1,14 @@
 # 项目进展（2026-09-11）
 
-## FastAPI 分支最新状态（2026-09-11）
+## FastAPI 主分支状态（2026-09-11）
 
-当前工作分支为 `codex/fastapi-backend`，已迁移到 FastAPI/Uvicorn，并加入模块化前端工作台、多份导入配置快照和活动配置切换。Web 配置管理的数据源是进程内 `MemoryConfigStore`：导入、查询、编辑、删除和导出都不写 SQLite。`database.path` 虽仍存在于 YAML 和配置加载器中，但尚未接入 Web 数据调用链。
+`codex/fastapi-backend` 已合入 `main`。主分支现已迁移到 FastAPI/Uvicorn，并加入模块化前端工作台、多份导入配置快照和活动配置切换。Web 配置管理的数据源是进程内 `MemoryConfigStore`：导入、查询、编辑、删除和导出都不写 SQLite。`database.path` 虽仍存在于 YAML 和配置加载器中，但尚未接入 Web 数据调用链。
 
 这意味着服务重启或重新部署会丢失全部快照及编辑结果；多个 worker 各自保存独立数据；同一进程内的用户共享活动快照。持久化、启动恢复和用户隔离仍是待实现项。详细调用链和部署限制见[系统架构](Architecture)与[配置和部署](Configuration-and-Deployment)。
 
 ## 目录重构更新（2026-09-09）
 
-当前代码已整理为独立 `backend/src/app` Python 包、`frontend` Vue/Vite 工程、`data` 运行数据及 `scripts` 工具。保留 Flask/SQLite，未合入 FastAPI 分支。依赖声明、dev 启动命令、包导入、静态目录和工作流已修正；详细迁移及验证见[目录迁移与验证](Directory-Refactoring)。下文原核查记录用于保留分支背景，已解决的工程问题见对应表格标注。
+历史 Flask 代码曾整理为独立 `backend/src/app` Python 包、`frontend` Vue/Vite 工程、`data` 运行数据及 `scripts` 工具。FastAPI 合并后，当前运行入口与业务代码位于 `converter` 包；历史迁移及验证见[目录迁移与验证](Directory-Refactoring)。下文原核查记录仅用于保留背景。
 
 ## 原核查范围与依据
 
@@ -32,9 +32,9 @@
 
 最近主分支提交：`f131317`（2026-05-17）升级 Vue 3/Vite、主题及国际化；`586ea93`（2026-07-04）调整解析、转换及 CSV 样例；`e5ea94e`（2026-09-04）加入配置对比与测试；`33159e4`（2026-09-04）同步前端锁文件。
 
-## 进行中：已提交开发成果，尚未合入 main
+## 已完成：FastAPI 分支合并
 
-本地工作树 `D:/workspace/mml-manager-fastapi` 位于 `codex/fastapi-backend`，核查时 HEAD 为 `cd7185a`，工作区干净，相对本地远端跟踪引用领先 2 个提交。`git log main..codex/fastapi-backend` 显示 9 个提交；这证明存在迁移成果，不代表已经发布或有人正在执行新任务。
+`codex/fastapi-backend` 的迁移、内存快照、模块化工作台、分页和静态资源回退修复已于 2026-09-11 合入 `main`。合并验证包括 16 项后端测试和前端生产构建。
 
 - `80e5883`：Flask 迁移到 FastAPI/Uvicorn，提供 OpenAPI。
 - `6c1caff`、`352febe`、`b44c71d`：TXT 文件接入及主题修复。
@@ -43,7 +43,7 @@
 - `01bf51a`、`b5fe302`：启动流程修正及构建行为说明。
 - `cd7185a`：多份导入配置的内存快照与切换。
 
-原 Wiki 将这些分支行为写成了通用现状，本次已将默认说明对齐 main；迁移分支特有行为保留在架构和 API 页的独立说明中。本次未合并分支，也未运行迁移分支全套测试。
+以上提交现均属于主分支历史；架构、API、启动和前端工作台页面已按合并后的默认行为更新。
 
 ## 已知问题与风险
 
@@ -66,7 +66,7 @@
 
 1. 依赖声明、dev 命令和后端包安装已修复并验证新环境安装；继续在 Linux/macOS 实机验证完整启动生命周期。
 2. 为带空格命令、编码/跨行导入、重复记录对比及部分导入失败补回归测试；统一解析和动态标识符处理。
-3. 对 FastAPI 分支进行 API、数据生命周期和前端回归，明确 SQLite 数据兼容、内存丢失及单进程部署策略后再决定合并。
+3. FastAPI 分支已完成 API 回归和前端生产构建并合入；下一步明确 SQLite 数据兼容、内存丢失及单进程部署策略。
 4. 后端测试已纳入 CI；继续补充更广的 HTTP/DAO 与前端端到端覆盖，按需拆包降低前端体积。
 5. 引入网元/来源/配置版本和可配置复合主键，再推进关联检查、历史对比、增量与回退 MML、认证审计。详细阶段见[路线图](Roadmap)。
 
