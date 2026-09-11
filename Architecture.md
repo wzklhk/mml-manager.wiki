@@ -19,12 +19,14 @@ FastAPI 提供 API 与生产前端静态资源。Web 上传内容直接读入内
 ## 目录职责
 
 - `frontend/src/components`：概览、明细、编辑、上传及对比界面。
-- `converter/controller`：FastAPI 路由、输入检查及请求响应。
-- `converter/service`：导入导出、排序、CRUD、对比与内存快照存储。
+- `converter/api`：FastAPI 路由、输入检查及请求响应。
+- `converter/services`：导入导出、排序、CRUD 与对比等应用业务。
+- `converter/repositories`：可替换的数据访问实现；当前保留 SQLite 工具实现。
+- `converter/core`：配置等跨层基础能力。
 - `converter/converters`、`converter/utils`：格式转换与解析辅助。
 - `converter/tests`：内存导入、快照切换、对比及转换回归测试。
 
-`converter/app.py` 是 ASGI 入口，`converter/config.yaml` 提供服务、数据库路径和日志配置，前端生产构建输出到 `converter/static`。其中数据库路径目前只会被配置加载器解析并确保父目录存在，并未接入 Web 导入、查询或 CRUD 调用链。
+`converter/main.py` 提供应用工厂、ASGI `app` 和开发服务器入口，`converter/config.yaml` 提供服务、数据库路径和日志配置，前端生产构建输出到 `converter/static`。后端已成为可安装 Python 包，内部统一使用包相对导入，启动不再修改 `sys.path`。其中数据库路径目前只会被配置加载器解析并确保父目录存在，并未接入 Web 导入、查询或 CRUD 调用链。
 
 ## 当前数据模型与限制
 

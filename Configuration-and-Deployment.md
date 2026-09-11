@@ -37,9 +37,9 @@ logging:
 
 ## 启动与构建
 
-在项目根目录运行 `./run.sh` 或 `.\run.ps1` 会安装缺失依赖、将前端构建到 `converter/static`，随后从 `converter/app.py` 启动 Uvicorn。`build` 仅构建前端，`start` 跳过构建并启动已有产物，`dev` 同时启动后端和 Vite 开发服务器。
+在项目根目录运行 `./run.sh` 或 `.\run.ps1` 会安装缺失依赖、将前端构建到 `converter/static`，随后通过 `python -m converter.main` 启动 Uvicorn。`build` 仅构建前端，`start` 跳过构建并启动已有产物，`dev` 同时启动后端和 Vite 开发服务器。
 
-生产入口是 `converter/app.py` 中的 ASGI `app`。当前不要配置多 worker；进程管理器重启服务时也应预期内存数据被清空。
+生产入口是 `converter.main:app`，也可安装根目录项目后使用 `mml-manager` 命令。当前不要配置多 worker；进程管理器重启服务时也应预期内存数据被清空。
 
 ## GitHub Actions
 

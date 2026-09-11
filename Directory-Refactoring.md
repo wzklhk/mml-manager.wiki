@@ -1,5 +1,11 @@
 # 目录迁移与验证
 
+## FastAPI 分支整理（2026-09-11）
+
+FastAPI 工作区已将原先依赖工作目录的 `converter/app.py`、`controller`、`service`、`dao` 和 `config.py` 整理为可安装的 `converter` Python 包：入口为 `converter/main.py`，分层目录依次为 `api`、`services`、`repositories` 与 `core`。转换器、CLI 和工具模块统一改用包内相对导入，根启动脚本统一执行 `python -m converter.main`。
+
+根 `pyproject.toml` 现包含项目元数据、运行依赖、测试可选依赖、包发现、pytest 配置及 `mml-manager` 命令入口。HTTP 路由、请求与响应契约、内存快照行为和前端构建目录保持不变；迁移后后端回归测试为 15 passed。
+
 2026-09-09，基于当前主仓库执行工程化目录整理。实际框架为 Flask，依照“不更换现有框架”的约束保留 Flask；另一个 FastAPI 工作区未修改。
 
 ## 主要目录
