@@ -41,6 +41,8 @@ logging:
 
 生产入口是 `converter.main:app`，也可安装根目录项目后使用 `mml-manager` 命令。当前不要配置多 worker；进程管理器重启服务时也应预期内存数据被清空。
 
+应用注册顺序固定为 API、`/static` 静态挂载、SPA 通配兜底路由。通配路由必须最后注册，否则 JavaScript 和 CSS 请求会错误返回 `index.html`，浏览器将无法加载页面。
+
 ## GitHub Actions
 
 工作流在 `main` push 或手动触发时构建前端、安装后端依赖并打包 `converter` 与启动脚本。配置 `DEPLOY_HOST`、`DEPLOY_USER`、`DEPLOY_SSH_KEY` 后可通过 SSH 部署并重启 systemd/supervisor 服务；未配置主机时跳过部署。部署重启会清空当前内存快照。
