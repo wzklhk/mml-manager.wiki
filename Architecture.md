@@ -1,43 +1,41 @@
 # 系统架构
 
-默认对应 2026-09-09 目录重构后的主仓库，分支进度见[项目进展](Project-Status)。
+本页对应 2026-09-11 的 `codex/fastapi-backend` 分支。历史 Flask/SQLite 主线状态见[项目进展](Project-Status)。
 
 ## 总体结构
 
 ```text
 Vue 3 + Element Plus / Vite
         │ HTTP / JSON
-Flask Blueprint
+FastAPI Router / Uvicorn
         │
 Service 业务层
         │
-DAO ── SQLite 动态表与 _mml_meta
+MemoryConfigStore ── 进程内多配置快照
 ```
 
-Flask 提供 API 与生产前端静态资源。Web 导入先将上传文件写到数据库目录下的临时文件，再按 UTF-8 逐行解析 SET/ADD 命令，经 DAO 追加到 SQLite；请求结束时清理临时文件。查询、编辑和导出依赖 SQLite。双文件对比独立读取两份临时文件，在内存中计算差异，不写数据库。
+FastAPI 提供 API 与生产前端静态资源。Web 上传内容直接读入内存，解析 `SET`/`ADD` 命令后创建一份命名快照并设为当前活动配置。查询、编辑、删除和导出均操作活动快照；双文件对比也只在内存中计算差异，不创建快照。
 
 ## 目录职责
 
 - `frontend/src/components`：概览、明细、编辑、上传及对比界面。
-- `backend/src/app/api`：Flask 路由、输入检查及请求响应。
-- `backend/src/app/service`：导入导出、排序、CRUD 与对比。
-- `backend/src/app/repository`：SQLite 数据访问。
-- `backend/src/app/converters`、`backend/src/app/utils`、`backend/src/app/cli`：格式转换、解析辅助与命令行入口。
-- `backend/tests`：对比、接口契约、包导入、配置路径及 CLI/表格读写测试。
+- `converter/controller`：FastAPI 路由、输入检查及请求响应。
+- `converter/service`：导入导出、排序、CRUD、对比与内存快照存储。
+- `converter/converters`、`converter/utils`：格式转换与解析辅助。
+- `converter/tests`：内存导入、快照切换、对比及转换回归测试。
 
-`backend/src/app/core` 集中配置；`resources` 包含默认 YAML；`data` 存放运行时数据库；`scripts` 包含启动、初始化和旧库复制工具。前端生产输出到 `frontend/dist`，包内不保存构建产物。没有 ORM/Pydantic/Vue Router/Pinia 实现，因此未创建相应空目录。完整迁移表见[目录迁移与验证](Directory-Refactoring)。
+`converter/app.py` 是 ASGI 入口，`converter/config.yaml` 提供服务、数据库路径和日志配置，前端生产构建输出到 `converter/static`。其中数据库路径目前只会被配置加载器解析并确保父目录存在，并未接入 Web 导入、查询或 CRUD 调用链。
 
 ## 当前数据模型与限制
 
-每个命令名对应 SQLite 表，参数映射为列，记录由 SQLite rowid 标识。`_mml_meta` 保存命令表名称、字段列表及创建/更新时间。数据保留在数据库中，不随服务重启自动清空。
+`MemoryConfigStore` 用 Python 字典保存所有快照。每次成功导入生成 UUID 快照 ID、文件名、加载时间、命令表及递增行 ID，并自动激活新快照；新增、修改和删除只更新活动快照。
 
-导入会向已有命令表追加记录，尚无按文件或网元隔离的快照。缺少来源文件、采集时间和版本维度，也没有导入去重和整次导入事务。动态 SQL 标识符尚未统一引用与转义，含空格的命令名存在建表失败风险。
+当前没有落盘、启动恢复或自动保存机制。因此：
 
-## 开发分支架构（尚未合入 main）
-
-`codex/fastapi-backend`（`cd7185a`）改用 FastAPI Router + Uvicorn，统一解析器支持 TXT 接入和内存处理。上传文件按文件名形成多份进程内快照，可切换当前配置；日常 CRUD/导出不依赖 SQLite，DAO 代码仍保留。主分支不具备这些行为。
-
-该存储在进程重启后清空，活动配置为进程内共享状态，不具备用户隔离；多个 worker 各有独立内存，不能直接用多 worker 获得一致的配置视图。合并前需明确持久化、会话隔离和部署策略。
+- 服务正常重启、崩溃或重新部署都会丢失全部导入和编辑结果。
+- 活动快照由同一进程内的所有请求共享，没有按用户或会话隔离。
+- 每个 Uvicorn worker 拥有独立存储，快照列表与活动配置可能不一致，当前应使用单 worker。
+- `database.path` 以及 SQLite 转换工具不等于 Web 数据持久化；转换器可生成 SQLite/SQL 输出，但导入接口不会调用它们。
 
 ## 后续模型方向
 
